@@ -115,7 +115,7 @@
     <article class="product-card calendula-butter-card">
       <a class="product-visual product-photo calendula-butter-photo" href="/products/calendula-whipped-body-butter"><img src="{{ 'calendula-whipped-body-butter.jpg' | asset_url }}" alt="Calendula Whipped Body Butter duo"><div class="ingredient-overlay"><strong>Ingredients</strong><p>Shea Butter, Cocoa Butter, Mango Butter, Calendula Infused Oil, Jojoba Oil, Coconut Oil, Vitamin E, Custom Fragrance (Vanilla Coconut). Shimmer option includes glitter and mica powder.</p></div></a>
       <p class="scent">Body Butter</p><h3>Calendula Whipped Body Butter</h3><p class="product-note">Infused for weeks, set for hours, and whipped until it feels like soft cream. Available in shimmer or clean white natural-scent.</p>
-      <div class="product-footer"><strong>$12</strong><a class="add-button" href="/products/calendula-whipped-body-butter">Purchase</a></div>
+      <div class="product-footer"><strong>{% render 'product-price', product: all_products['calendula-whipped-body-butter'] %}</strong><a class="add-button" href="/products/calendula-whipped-body-butter">Purchase</a></div>
     </article>
     <article class="product-card petal-softly-card">
       <a class="product-visual product-photo petal-softly-photo" href="/products/petal-me-softly-soap-part-of-our-calendula-collection"><img src="{{ 'petal-me-softly.jpg' | asset_url }}" alt="Petal Me Softly Calendula Soap"><div class="ingredient-overlay"><strong>Ingredients</strong><p>Triple Butter Soap Base, Calendula Petals, Calendula Oil, Natural Scent.</p></div></a>
@@ -168,13 +168,26 @@
   </div>
 </section>
 {%- capture og_sale_active -%}{%- render 'og-sale-active' -%}{%- endcapture -%}
+{%- capture cyber_sale_active -%}{%- render 'cyber-sale-active' -%}{%- endcapture -%}
 {%- capture weekend_sale_active -%}{%- render 'weekend-sale-active' -%}{%- endcapture -%}
 {%- assign lavender_soap = all_products['sassy-lavender-soap'] -%}
 {%- assign lavender_whip = all_products['tallow-lavender-coconut-body-whip'] -%}
-<div class="newsletter-modal" id="newsletter-invite" role="dialog" aria-modal="true" aria-labelledby="newsletter-invite-title" aria-hidden="true" inert>
+<div class="newsletter-modal" id="newsletter-invite" role="dialog" aria-modal="true" aria-labelledby="newsletter-invite-title" aria-hidden="true" inert {% if cyber_sale_active == 'true' %}data-cyber-sale-modal{% endif %}>
   <div class="newsletter-modal-card newsletter-invite-card">
     <button class="newsletter-modal-close" type="button" aria-label="Close popup" data-newsletter-close>&times;</button>
-    {%- if weekend_sale_active == 'true' -%}
+    {%- if cyber_sale_active == 'true' -%}
+      <h2 id="newsletter-invite-title">Cyber Monday Sale</h2>
+      <div class="weekly-sale-photos cyber-sale-photos">
+        <img src="{{ 'tallow-cloud-whip.jpg' | asset_url }}" alt="Tallow Cloud Whip">
+        <img src="{{ 'calendula-whipped-body-butter.jpg' | asset_url }}" alt="Calendula Whipped Body Butter">
+        {{ lavender_whip.featured_image | image_url: width: 500, format: 'jpg' | image_tag: alt: 'Lavender Coconut Tallow Body Whip' }}
+      </div>
+      <p class="black-friday-price">Buy 1 whip.<br>Get 1 FREE.</p>
+      <p>Mix &amp; match Tallow Cloud, Calendula, and Lavender Tallow whips.</p>
+      <p>Add two eligible whips to your cart. The lower-priced whip is free automatically at checkout. No code needed.</p>
+      <p><strong>Today only · Ends tonight at midnight MT.</strong></p>
+      <a class="button button-primary" href="{{ routes.all_products_collection_url }}#cyber-monday-whips" data-newsletter-signup>Shop the whips</a>
+    {%- elsif weekend_sale_active == 'true' -%}
       <h2 id="newsletter-invite-title">Black Friday Sale</h2>
       <div class="weekly-sale-photos">
         {{ lavender_soap.featured_image | image_url: width: 500, format: 'jpg' | image_tag: alt: 'Sassy Lavender Soap' }}
@@ -207,7 +220,7 @@
     var invite = document.getElementById('newsletter-invite');
     var closeButton = invite.querySelector('[data-newsletter-close]');
     var signupLink = invite.querySelector('[data-newsletter-signup]');
-    var storageKey = '{% if weekend_sale_active == 'true' %}balmshell-lavender-weekend-2026-dismissed{% elsif og_sale_active == 'true' %}balmshell-weekly-sale-2026-dismissed{% else %}balmshell-newsletter-invite-dismissed{% endif %}';
+    var storageKey = '{% if cyber_sale_active == 'true' %}balmshell-cyber-monday-2026-dismissed{% elsif weekend_sale_active == 'true' %}balmshell-lavender-weekend-2026-dismissed{% elsif og_sale_active == 'true' %}balmshell-weekly-sale-2026-dismissed{% else %}balmshell-newsletter-invite-dismissed{% endif %}';
     var previousFocus;
 
     function closeInvite() {

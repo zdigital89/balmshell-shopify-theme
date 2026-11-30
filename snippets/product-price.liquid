@@ -25,3 +25,9 @@
 {%- if weekend_sale_active == 'true' and product.handle == 'sassy-lavender-soap' and variant == blank -%}
   <small class="sale-price-note">Lavender Self-Care Duo <s>$26</s> $22 at checkout</small>
 {%- endif -%}
+
+{%- capture cyber_sale_active -%}{%- render 'cyber-sale-active' -%}{%- endcapture -%}
+{%- assign cyber_handles = 'whipped-beef-tallow-face-body-cream,calendula-whipped-body-butter,tallow-lavender-coconut-body-whip' | split: ',' -%}
+{%- if cyber_sale_active == 'true' and cyber_handles contains product.handle -%}
+  <small class="sale-price-note" data-cyber-sale>Cyber Monday · Buy 1, get 1 free. Add two; lower-priced whip free at checkout. Ends midnight MT.</small>
+{%- endif -%}

@@ -4,6 +4,20 @@
     <h1>{{ collection.title | default: 'All Products' }}</h1>
     {%- if collection.description != blank -%}<p>{{ collection.description }}</p>{%- endif -%}
   </div>
+  {%- capture cyber_sale_active -%}{%- render 'cyber-sale-active' -%}{%- endcapture -%}
+  {%- if cyber_sale_active == 'true' and collection.handle == 'all' -%}
+    <div id="cyber-monday-whips" class="cyber-sale-lineup" data-cyber-sale>
+      <h2>Cyber Monday: buy 1 whip, get 1 free.</h2>
+      <p>Mix &amp; match the whips below. Add two to your cart and the lower-priced whip is free automatically at checkout. Today only, until midnight MT.</p>
+      <div class="product-grid cyber-sale-grid">
+        {%- assign cyber_handles = 'whipped-beef-tallow-face-body-cream,calendula-whipped-body-butter,tallow-lavender-coconut-body-whip' | split: ',' -%}
+        {%- for cyber_handle in cyber_handles -%}
+          {%- assign cyber_product = all_products[cyber_handle] -%}
+          {%- if cyber_product != blank -%}{% render 'product-card', product: cyber_product, fallback: 'oat-coconut.png' %}{%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
   {%- if collection.handle == 'all' -%}
     {%- assign seasonal_handles = 'mimosa-sunrise-soap,gingerbread-delight-soap,off-the-grid-tallow-soap,pumpkin-snickerdoodle-soaps,fal-for-me-pumpkin-spice-soap' | split: ',' -%}
     {%- paginate collection.products by 250 -%}

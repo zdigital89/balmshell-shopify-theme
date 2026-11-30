@@ -1,0 +1,23 @@
+{%- capture cyber_sale_active -%}{%- render 'cyber-sale-active' -%}{%- endcapture -%}
+{%- if cyber_sale_active == 'true' -%}
+  <a class="cyber-sale-banner" href="{{ routes.all_products_collection_url }}#cyber-monday-whips" data-cyber-sale>
+    <strong>Cyber Monday only · Buy 1 whip, get 1 FREE</strong>
+    <span>Mix &amp; match · Add two to your cart · Ends tonight at midnight MT →</span>
+  </a>
+  <script>
+    (function () {
+      var endsAt = Date.parse('2026-12-01T00:00:00-07:00');
+      function endCyberSale() {
+        var invite = document.querySelector('[data-cyber-sale-modal]');
+        if (invite && invite.classList.contains('is-open')) invite.querySelector('[data-newsletter-close]').click();
+        document.querySelectorAll('[data-cyber-sale], [data-cyber-sale-modal]').forEach(function (element) { element.hidden = true; });
+      }
+      function checkExpiry() {
+        if (Date.now() >= endsAt) endCyberSale();
+      }
+      window.setTimeout(checkExpiry, Math.max(0, endsAt - Date.now()));
+      window.addEventListener('pageshow', checkExpiry);
+      document.addEventListener('visibilitychange', checkExpiry);
+    })();
+  </script>
+{%- endif -%}

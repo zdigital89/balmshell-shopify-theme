@@ -2149,3 +2149,28 @@ body.newsletter-modal-active {
   border: 2px solid var(--olive);
   border-radius: 8px;
 }
+
+/* Cyber Monday whips: automatically hidden after November 30 Mountain Time. */
+.cyber-sale-banner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  padding: 1rem 1.5rem;
+  background: var(--blush);
+  color: var(--olive);
+  text-align: center;
+  text-decoration: none;
+  border-bottom: 2px solid var(--olive);
+}
+.cyber-sale-banner strong { font-size: 1.15rem; }
+.cyber-sale-banner span { font-size: 0.85rem; }
+.cyber-sale-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cyber-sale-lineup { margin-bottom: 3rem; scroll-margin-top: 8rem; }
+.cyber-sale-lineup > p { max-width: 780px; margin: 1rem 0 1.5rem; }
+.product-grid.cyber-sale-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+[data-cyber-sale][hidden], [data-cyber-sale-modal][hidden] { display: none !important; }
+@media (max-width: 700px) {
+  .product-grid.cyber-sale-grid { grid-template-columns: 1fr; }
+}
