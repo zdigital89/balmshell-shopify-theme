@@ -9,10 +9,25 @@
  */
 {
   "current": {
+    "sections": {
+      "balmshell-header": {
+        "type": "balmshell-header",
+        "settings": {}
+      },
+      "balmshell-footer": {
+        "type": "balmshell-footer",
+        "settings": {}
+      }
+    },
     "content_for_index": [],
     "blocks": {
       "14060646107696862457": {
         "type": "shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+        "disabled": false,
+        "settings": {}
+      },
+      "6102629397121065177": {
+        "type": "shopify://apps/judge-me-email/blocks/popup/019e220f-b1fc-7988-a054-0ecf65d83ac0",
         "disabled": false,
         "settings": {}
       }
